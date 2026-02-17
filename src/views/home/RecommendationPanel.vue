@@ -9,8 +9,12 @@
       <div class="item" v-for="r in recos" :key="r.title">
         <div class="title">{{ r.title }}</div>
         <div class="meta">
-          <el-tag v-for="t in r.tags" :key="t" size="small" effect="plain">{{ t }}</el-tag>
-          <span class="muted">被引：{{ r.cites }}</span>
+          <div class="meta-left">
+            <el-tag v-for="t in r.tags" :key="t" size="small" effect="plain">{{ t }}</el-tag>
+          </div>
+          <div class="meta-right muted">
+            被引：{{ r.cites }}
+          </div>
         </div>
         <div class="actions">
           <el-button size="small" @click.stop="toggleFav(r.title)" :type="isFav(r.title) ? 'success' : 'primary'" plain>
@@ -77,6 +81,25 @@ function openIntro(title){ introTitle.value = title; introOpen.value = true }
   background: #fff;
 }
 .title{ font-weight: 800; line-height: 1.35; }
-.meta{ margin-top: 8px; display:flex; gap: 8px; flex-wrap: wrap; align-items:center; }
-.actions{ margin-top: 10px; display:flex; gap: 8px; }
+.meta{
+  margin-top: 8px;
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.meta-left{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.meta-right{
+  font-size: 13px;
+  white-space: nowrap;
+}
+.actions{
+  margin-top: 10px;
+  display:flex;
+  gap: 4px;
+}
 </style>

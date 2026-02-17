@@ -7,7 +7,7 @@
         <el-radio-button label="author">作者检索</el-radio-button>
       </el-radio-group>
 
-      <el-button text type="primary" class="adv-btn" @click="advOpen = true">高级检索</el-button>
+      <el-button type="primary" class="adv-btn" @click="advOpen = true">高级检索</el-button>
     </div>
 
     <el-autocomplete
@@ -159,7 +159,19 @@ function apply(){
 }
 .adv-btn{
   font-weight: 600;
-  color: rgba(255,255,255,.95) !important;
+  border-radius: 999px;
+  padding: 0 18px;
+  height: 32px;
+  background: rgba(255,255,255,.18);
+  border-color: transparent;
+  color: #fff !important;
+  text-decoration: none !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.18) inset;
+}
+.adv-btn:hover{
+  background: rgba(255,255,255,.26);
+  border-color: transparent;
+  color: #fff !important;
 }
 .big{ width: 100%; }
 .big :deep(.el-input-group){

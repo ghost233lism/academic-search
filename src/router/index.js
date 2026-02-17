@@ -16,10 +16,13 @@ const Support = () => import('../views/help/Support.vue')
 const Feedback = () => import('../views/help/Feedback.vue')
 
 export default createRouter({
-  history: createWebHistory(),
+  // 使用 Vite 注入的 BASE_URL，确保部署在 /academic-search/ 下时路由正确
+  history: createWebHistory(import.meta.env.BASE_URL),
   scrollBehavior(){ return { top: 0 } },
   routes: [
-    { path: '/', name: 'home', component: Home, meta:{ title:'首页' } },
+    // 根路径重定向到 /home，保证首页是 /academic-search/home
+    { path: '/', redirect: '/home' },
+    { path: '/home', name: 'home', component: Home, meta:{ title:'首页' } },
     { path: '/search', name: 'search', component: Search, meta:{ title:'文献检索' } },
     { path: '/analysis', name: 'analysis', component: Analysis, meta:{ title:'智能分析' } },
     { path: '/tools', name: 'tools', component: Tools, meta:{ title:'工具中心' } },
