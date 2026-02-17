@@ -1,0 +1,82 @@
+<template>
+  <section class="block">
+    <!-- <div class="block-head">
+      <div class="name">高价值文献推荐</div>
+      <el-button text type="primary" @click="goSearch">去检索页查看</el-button>
+    </div> -->
+
+    <div class="list">
+      <div class="item" v-for="r in recos" :key="r.title">
+        <div class="title">{{ r.title }}</div>
+        <div class="meta">
+          <el-tag v-for="t in r.tags" :key="t" size="small" effect="plain">{{ t }}</el-tag>
+          <span class="muted">被引：{{ r.cites }}</span>
+        </div>
+        <div class="actions">
+          <el-button size="small" @click.stop="toggleFav(r.title)" :type="isFav(r.title) ? 'success' : 'primary'" plain>
+            {{ isFav(r.title) ? '已收藏' : '收藏' }}
+          </el-button>
+          <el-button size="small" @click.stop="openIntro(r.title)">查看介绍</el-button>
+        </div>
+      </div>
+    </div>
+
+    <el-dialog v-model="introOpen" title="文献简介" width="560px">
+      <div style="line-height:1.8;">
+        <div style="font-weight:800; margin-bottom:6px;">{{ introTitle }}</div>
+        <div class="muted">
+          该页面为 Demo 文字介绍：推荐文献通常依据被引次数、领域相关度与主题覆盖进行排序，
+          用于帮助你在检索前快速定位核心工作与经典思路。
+        </div>
+        <ul style="margin-top:10px;">
+          <li>适用场景：开题调研 / 课题立项 / 项目申报</li>
+          <li>建议操作：先收藏，再进入检索页做更细筛选</li>
+          <li>后续可扩展：摘要解析、关键词聚类、引文网络</li>
+        </ul>
+      </div>
+      <template #footer>
+        <el-button @click="introOpen=false">关闭</el-button>
+        <el-button type="primary" @click="goSearch">去检索</el-button>
+      </template>
+    </el-dialog>
+  </section>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import recos from '../../mock/recommendations.json'
+import { useUserStore } from '../../store/user'
+
+const router = useRouter()
+const user = useUserStore()
+
+const introOpen = ref(false)
+const introTitle = ref('')
+
+function goSearch(){ router.push('/search') }
+function isFav(title){ return user.favorites.includes(title) }
+function toggleFav(title){ user.toggleFavorite(title) }
+function openIntro(title){ introTitle.value = title; introOpen.value = true }
+</script>
+
+<style scoped lang="scss">
+.block{
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+.block-head{ display:flex; align-items:center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.name{ font-weight: 900; letter-spacing: .2px; }
+.list{ display:grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+.item{
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 0;
+  padding: 12px;
+  background: #fff;
+}
+.title{ font-weight: 800; line-height: 1.35; }
+.meta{ margin-top: 8px; display:flex; gap: 8px; flex-wrap: wrap; align-items:center; }
+.actions{ margin-top: 10px; display:flex; gap: 8px; }
+</style>

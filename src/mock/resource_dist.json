@@ -1,0 +1,42 @@
+{
+  "types": [
+    {
+      "name": "期刊",
+      "value": 58
+    },
+    {
+      "name": "专利",
+      "value": 18
+    },
+    {
+      "name": "硕博论文",
+      "value": 24
+    }
+  ],
+  "fields": [
+    {
+      "name": "计算机",
+      "value": 26
+    },
+    {
+      "name": "医学",
+      "value": 18
+    },
+    {
+      "name": "材料",
+      "value": 14
+    },
+    {
+      "name": "社科",
+      "value": 12
+    },
+    {
+      "name": "地学",
+      "value": 10
+    },
+    {
+      "name": "其他",
+      "value": 20
+    }
+  ]
+}
