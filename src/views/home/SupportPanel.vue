@@ -21,9 +21,9 @@ import { Guide, Service, ChatLineSquare } from '@element-plus/icons-vue'
 
 const router = useRouter()
 const items = [
-  { title:'使用教程', desc:'图文式操作说明：检索、分析与工具使用', path:'/help/tutorial', icon: Guide },
-  { title:'在线客服', desc:'即时咨询入口：检索异常、报告生成等问题', path:'/help/support', icon: Service },
-  { title:'意见反馈', desc:'提交建议与问题，持续优化平台体验', path:'/help/feedback', icon: ChatLineSquare },
+  { title:'使用教程', desc:'以低空经济专利查新为例，说明如何发起检索与查看分析结果', path:'/help/tutorial', icon: Guide },
+  { title:'在线客服', desc:'遇到检索异常、结果不全或判定冲突不清晰时，可在线咨询', path:'/help/support', icon: Service },
+  { title:'意见反馈', desc:'提交关于低空经济专利检索与分析体验的建议，持续优化平台', path:'/help/feedback', icon: ChatLineSquare },
 ]
 function go(p){ router.push(p) }
 </script>

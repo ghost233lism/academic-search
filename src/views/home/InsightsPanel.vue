@@ -3,23 +3,23 @@
     <div class="chart-area">
       <section class="block">
         <div class="block-head">
-          <div class="name">学科热点趋势</div>
+          <div class="name">低空经济技术热点趋势</div>
           <el-tabs v-model="trendMode" class="tabs" @tab-change="buildTrend">
             <el-tab-pane label="折线图" name="line" />
             <el-tab-pane label="柱状图" name="bar" />
           </el-tabs>
         </div>
         <EChart :option="trendOption" />
-        <div class="muted foot">示例：展示近期热点热度变化</div>
+        <div class="muted foot">示例：近一段时间内，无人机系统、eVTOL、低空通信等方向的专利热度变化。</div>
       </section>
 
       <section class="block">
         <div class="block-head">
-          <div class="name">文献资源分布</div>
-          <div class="muted">类型 / 学科</div>
+          <div class="name">低空经济专利分布</div>
+          <div class="muted">类型 / 技术方向</div>
         </div>
         <EChart :option="pieOption" />
-        <div class="muted foot">示例：期刊/专利/硕博论文占比与学科分布</div>
+        <div class="muted foot">示例：不同专利类型（发明/实用新型等）与低空经济各技术方向的大致占比。</div>
       </section>
     </div>
   </div>

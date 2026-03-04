@@ -1,41 +1,41 @@
 {
   "types": [
     {
-      "name": "期刊",
+      "name": "发明专利",
       "value": 58
     },
     {
-      "name": "专利",
+      "name": "实用新型",
       "value": 18
     },
     {
-      "name": "硕博论文",
+      "name": "外观设计",
       "value": 24
     }
   ],
   "fields": [
     {
-      "name": "计算机",
+      "name": "无人机整机与任务载荷",
       "value": 26
     },
     {
-      "name": "医学",
+      "name": "eVTOL 与城市空中交通",
       "value": 18
     },
     {
-      "name": "材料",
+      "name": "飞控/导航/避障",
       "value": 14
     },
     {
-      "name": "社科",
+      "name": "低空通信与数据链路",
       "value": 12
     },
     {
-      "name": "地学",
+      "name": "低空基础设施与机巢",
       "value": 10
     },
     {
-      "name": "其他",
+      "name": "监管与安全保障",
       "value": 20
     }
   ]

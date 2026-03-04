@@ -1,12 +1,12 @@
 <template>
-  <InfoPageTemplate :icon="User" title="个人中心" desc="管理检索历史、收藏文献、生成的报告等个人资产，并支持账号信息设置。">
+  <InfoPageTemplate :icon="User" title="个人中心" desc="集中管理低空经济专利检索历史、收藏清单与分析报告等个人资产，并支持基础账号信息设置。">
     <template #actions>
       <el-button type="primary" plain @click="seed++ ; user.avatarSeed = seed; user.persist()">换一个头像色</el-button>
     </template>
 
     <el-tabs v-model="tab">
       <el-tab-pane label="检索历史" name="history">
-        <div v-if="!user.searchHistory.length" class="muted">暂无历史。你可以从首页进行一次检索。</div>
+        <div v-if="!user.searchHistory.length" class="muted">暂无历史。你可以从首页进行一次低空经济专利检索。</div>
         <el-space wrap>
           <el-tag v-for="h in user.searchHistory" :key="h" effect="plain" @click="goSearch(h)" style="cursor:pointer;">
             {{ h }}
@@ -14,8 +14,8 @@
         </el-space>
       </el-tab-pane>
 
-      <el-tab-pane label="收藏文献" name="favorites">
-        <div v-if="!user.favorites.length" class="muted">暂无收藏。你可以在“数据洞察/检索结果”中点击收藏。</div>
+      <el-tab-pane label="收藏专利" name="favorites">
+        <div v-if="!user.favorites.length" class="muted">暂无收藏。你可以在“低空经济专利洞察/检索结果”中点击收藏。</div>
         <el-table v-else :data="favRows" size="small" border style="width:100%;">
           <el-table-column prop="title" label="标题" min-width="360" />
           <el-table-column label="操作" width="160">
@@ -28,7 +28,7 @@
       </el-tab-pane>
 
       <el-tab-pane label="分析报告" name="reports">
-        <div v-if="!user.reports.length" class="muted">暂无报告。你可以在“智能分析”中生成示例报告。</div>
+        <div v-if="!user.reports.length" class="muted">暂无报告。你可以在“专利智能分析”中生成示例报告。</div>
         <el-timeline v-else>
           <el-timeline-item v-for="r in user.reports" :key="r.id" :timestamp="format(r.createdAt)">
             <div style="font-weight:800;">{{ r.name }}</div>

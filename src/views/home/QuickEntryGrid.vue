@@ -21,10 +21,10 @@ import { TrendCharts, Collection, Document, RefreshRight } from '@element-plus/i
 
 const router = useRouter()
 const items = [
-  { title:'热门检索', desc:'高频主题一键触发检索，提高效率', path:'/hot', icon: TrendCharts },
-  { title:'文献库速查', desc:'查看覆盖资源、更新频率与规模概览', path:'/sources', icon: Collection },
-  { title:'报告模板', desc:'多场景模板套用，一键生成分析报告', path:'/templates', icon: Document },
-  { title:'最近更新', desc:'最新资源与功能优化，保持时效性', path:'/updates', icon: RefreshRight },
+  { title:'热门专利检索', desc:'低空经济高频主题一键触发检索，提高查新效率', path:'/hot', icon: TrendCharts },
+  { title:'专利库速查', desc:'查看低空经济相关专利库覆盖范围与更新频率', path:'/sources', icon: Collection },
+  { title:'专利报告模板', desc:'面向立项/申报/竞品的专利分析报告模板示例', path:'/templates', icon: Document },
+  { title:'最近更新', desc:'低空经济专利数据与功能更新记录示例', path:'/updates', icon: RefreshRight },
 ]
 function go(p){ router.push(p) }
 </script>

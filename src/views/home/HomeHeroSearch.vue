@@ -3,8 +3,8 @@
     <div class="row">
       <el-radio-group v-model="type" size="large" class="search-type">
         <el-radio-button label="full">全文检索</el-radio-button>
-        <el-radio-button label="title">标题检索</el-radio-button>
-        <el-radio-button label="author">作者检索</el-radio-button>
+        <el-radio-button label="title">名称检索</el-radio-button>
+        <el-radio-button label="author">申请人检索</el-radio-button>
       </el-radio-group>
 
       <el-button type="primary" class="adv-btn" @click="advOpen = true">高级检索</el-button>
@@ -14,7 +14,7 @@
       v-model="q"
       class="big"
       :fetch-suggestions="querySearch"
-      placeholder="输入标题 / 关键词 / 作者 / 任意检索文本…"
+      placeholder="输入低空经济相关专利关键词，如“无人机 机巢”“eVTOL 飞控”“低空雷达 监视”等…"
       clearable
       :trigger-on-focus="false"
       @keyup.enter="doSearch"
@@ -36,9 +36,9 @@
       · <el-link type="primary" @click="q='张三 2023'">作者 + 年份</el-link>
     </div> -->
 
-    <el-drawer v-model="advOpen" title="高级检索" size="420px">
+      <el-drawer v-model="advOpen" title="高级专利检索" size="420px">
       <el-form label-position="top" class="adv-form">
-        <el-form-item label="文献类型">
+        <el-form-item label="专利类型">
           <el-select v-model="filters.type" placeholder="请选择" multiple>
             <el-option label="期刊论文" value="journal" />
             <el-option label="会议论文" value="conf" />
@@ -52,7 +52,7 @@
           <div class="muted" style="margin-top:6px;">{{ filters.year[0] }} - {{ filters.year[1] }}</div>
         </el-form-item>
 
-        <el-form-item label="学科领域">
+        <el-form-item label="技术方向">
           <el-select v-model="filters.field" placeholder="请选择" multiple>
             <el-option label="计算机" value="cs" />
             <el-option label="医学" value="med" />
@@ -63,7 +63,7 @@
           </el-select>
         </el-form-item>
 
-        <el-form-item label="来源库">
+        <el-form-item label="数据来源">
           <el-checkbox-group v-model="filters.source">
             <el-checkbox label="知网" />
             <el-checkbox label="万方" />
@@ -77,7 +77,7 @@
           type="info"
           show-icon
           title="提示"
-          description="该 Demo 不接后端，高级检索条件将以 query 参数形式带到“文献检索”页面用于展示。"
+          description="该 Demo 不接后端，高级检索条件将以 query 参数形式带到“专利检索”页面用于展示；真实系统可对接国知局/WIPO/Espacenet 等数据源。"
         />
 
         <div class="actions">

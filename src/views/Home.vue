@@ -5,9 +5,9 @@
       <div class="container hero-inner">
         <div class="hero-copy">
           <!-- <div class="kicker">文献智检平台</div> -->
-          <h1 class="headline">一站式文献智能检索与热点洞察</h1>
+          <h1 class="headline">低空经济专利智能检索与热点洞察</h1>
           <div class="lead">
-            支持多维检索（标题 / 关键词 / 作者），实时术语联想，快速生成热点主题与研究空白的分析报告。
+            聚焦低空经济全产业链，支持多维专利检索，辅助判断是否已存在相近专利，降低研发与申报风险。
           </div>
         </div>
         <HomeHeroSearch />
@@ -26,24 +26,24 @@
 
         <div class="section-panel">
           <div class="section-title">
-            <div class="dot"></div><div>数据洞察</div>
-            <div class="muted section-sub">趋势 · 分布</div>
+            <div class="dot"></div><div>低空经济专利洞察</div>
+            <div class="muted section-sub">申请趋势 · 技术分布</div>
           </div>
-          <InsightsPanel />
+            <InsightsPanel />
         </div>
 
         <div class="section-panel">
           <div class="section-title">
-            <div class="dot"></div><div>高价值文献推荐</div>
-            <div class="muted section-sub">收藏 · 介绍 </div>
+            <div class="dot"></div><div>高价值专利推荐</div>
+            <div class="muted section-sub">收藏 · 简要解读</div>
           </div>
-          <RecommendationPanel />
+            <RecommendationPanel />
         </div>
 
         <div class="section-panel">
           <div class="section-title">
             <div class="dot"></div><div>服务支持</div>
-            <div class="muted section-sub">教程 · 客服 · 反馈</div>
+            <div class="muted section-sub">低空经济专利教程 · 客服 · 反馈</div>
           </div>
           <SupportPanel />
         </div>
